@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Grabber Arcade</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="Task Grabber home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Task Grabber</span>
+        </a>
+        <nav>
+          <a href="#game">Play</a>
+          <a href="#tasks">Tasks</a>
+          <a href="#store">Store</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero" id="home">
+          <div class="hero-copy">
+            <p class="eyebrow">Claw machine focus game</p>
+            <h1>Grab a task. Beat the timer. Keep your streak alive.</h1>
+            <p>
+              Task Grabber turns your to-do list into an arcade cabinet. Move the claw,
+              snatch a task, and finish it before the machine spits out a new challenge.
+            </p>
+            <div class="hero-actions">
+              <a class="primary-link" href="#game">Start grabbing</a>
+              <a class="secondary-link" href="#tasks">Load tasks</a>
+            </div>
+          </div>
+
+          <div class="hero-machine" aria-hidden="true">
+            <div class="mini-cabinet">
+              <div class="mini-marquee">FOCUS MODE</div>
+              <div class="mini-window">
+                <span class="mini-claw"></span>
+                <span class="mini-prize one">Math</span>
+                <span class="mini-prize two">Essay</span>
+                <span class="mini-prize three">Room</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="game-section" id="game" aria-labelledby="game-title">
+          <div class="section-heading">
+            <p class="eyebrow">Play the machine</p>
+            <h2 id="game-title">Your tasks are waiting in the prize pit.</h2>
+          </div>
+
+          <div class="game-layout">
+            <section class="cabinet" aria-label="Task claw machine">
+              <div class="marquee">
+                <span>Task Grabber</span>
+                <span class="lights" aria-hidden="true"></span>
+              </div>
+
+              <div class="machine-window" id="machineWindow">
+                <div class="rail"></div>
+                <div class="claw-rig" id="clawRig">
+                  <div class="cable" id="cable"></div>
+                  <div class="claw" id="claw" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                </div>
+                <div class="prize-floor" id="prizeFloor"></div>
+              </div>
+
+              <div class="controls" aria-label="Game controls">
+                <button class="icon-button" id="moveLeft" type="button" aria-label="Move claw left">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M15 5 8 12l7 7" />
+                  </svg>
+                </button>
+                <button class="drop-button" id="dropClaw" type="button">Drop claw</button>
+                <button class="icon-button" id="moveRight" type="button" aria-label="Move claw right">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m9 5 7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </section>
+
+            <aside class="side-panel" aria-label="Current game status">
+              <div class="score-strip">
+                <div>
+                  <span class="label">Points</span>
+                  <strong id="score">0</strong>
+                </div>
+                <div>
+                  <span class="label">Daily</span>
+                  <strong id="streak">0</strong>
+                </div>
+                <div>
+                  <span class="label">Time</span>
+                  <strong id="timer">30</strong>
+                </div>
+              </div>
+
+              <div class="grabbed-task" id="grabbedTask">
+                <span class="label">Now grabbed</span>
+                <h3 id="currentTaskTitle">No task yet</h3>
+                <p id="currentTaskMeta">Move the claw and drop it over a task card.</p>
+                <button id="completeTask" type="button" disabled>Mark complete</button>
+                <button class="ghost-button" id="resetRun" type="button">Reset run</button>
+              </div>
+
+              <div class="message-box" id="messageBox" role="status" aria-live="polite">
+                Aim with the arrow buttons or keyboard, then drop the claw.
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="task-section" id="tasks" aria-labelledby="tasks-title">
+          <div class="section-heading">
+            <p class="eyebrow">Customize the prize pit</p>
+            <h2 id="tasks-title">Add the tasks you are avoiding.</h2>
+          </div>
+
+          <form class="task-form" id="taskForm">
+            <label>
+              <span>Task</span>
+              <input id="taskInput" type="text" maxlength="40" placeholder="Finish history notes" required />
+            </label>
+            <label>
+              <span>Difficulty</span>
+              <select id="difficultyInput">
+                <option value="Easy">Easy</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Boss">Boss</option>
+              </select>
+            </label>
+            <button type="submit">Add task</button>
+          </form>
+
+          <div class="task-list" id="taskList" aria-live="polite"></div>
+        </section>
+
+        <section class="store-section" id="store" aria-labelledby="store-title">
+          <div class="section-heading">
+            <p class="eyebrow">Spend your points</p>
+            <h2 id="store-title">Buy upgrades for better runs.</h2>
+          </div>
+
+          <div class="store-toolbar">
+            <div>
+              <span class="label">Wallet</span>
+              <strong><span id="storePoints">0</span> points</strong>
+            </div>
+            <div>
+              <span class="label">Best daily</span>
+              <strong id="bestStreak">0</strong>
+            </div>
+          </div>
+
+          <div class="store-grid" id="storeList" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="reveal-modal" id="revealModal" aria-hidden="true">
+      <div class="reveal-dialog" role="dialog" aria-modal="true" aria-labelledby="revealTitle">
+        <span class="label">Mystery task revealed</span>
+        <h2 id="revealTitle">Task unlocked</h2>
+        <p id="revealMeta">Finish it before the timer runs out.</p>
+        <button id="closeReveal" type="button">Got it</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
